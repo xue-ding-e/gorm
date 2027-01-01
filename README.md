@@ -7,6 +7,36 @@ The fantastic ORM library for Golang, aims to be developer friendly.
 [![MIT license](https://img.shields.io/badge/license-MIT-brightgreen.svg)](https://opensource.org/licenses/MIT)
 [![Go.Dev reference](https://img.shields.io/badge/go.dev-reference-blue?logo=go&logoColor=white)](https://pkg.go.dev/gorm.io/gorm?tab=doc)
 
+## Using this fork
+
+The maintained branch of [xue-ding-e/gorm](https://github.com/xue-ding-e/gorm/tree/main)
+is `main`. Keep `gorm.io/gorm` as the import path and pin this fork in
+the application module.
+
+```sh
+version=$(go list -m -f '{{.Version}}' github.com/xue-ding-e/gorm@main) &&
+go mod edit "-replace=gorm.io/gorm=github.com/xue-ding-e/gorm@$version" &&
+go mod download gorm.io/gorm
+go list -m -json gorm.io/gorm
+```
+
+The generic column type applies across dialects. A matching nonempty
+dialect override takes precedence in this fork, including when a model type
+defines a database type hook. Fields without an override keep the existing
+hook behavior.
+
+```go
+type Limits struct {
+    Level int16 `gorm:"type:smallint;mysql:type:tinyint"`
+}
+```
+
+Check existing values before narrowing a column. The signed MySQL type
+in this example accepts values from -128 to 127. See the
+[integer migration tests](tests/dialect_integer_test.go) and
+[type hook tests](tests/dialect_hook_test.go). The general documentation
+and badges on this page refer to the upstream project.
+
 ## Overview
 
 * Full-Featured ORM
