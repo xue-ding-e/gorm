@@ -5,3 +5,21 @@ _book
 .idea
 vendor
 .vscode
+
+# Local Go workspaces, tests and profiling
+go.work
+go.work.sum
+/.gocache/
+/.gomodcache/
+/.codegraph/
+/out/
+/logs/
+*.test
+*.pprof
+*.prof
+coverage.out
+coverage.html
+*.db
+*.db-shm
+*.db-wal
+*.db-journal
